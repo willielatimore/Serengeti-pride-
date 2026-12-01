@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Explore our portfolio of printing projects — from business cards and brochures to large-format banners and branded merchandise." />
+    <title>Our Portfolio | Serengeti Pride Group</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <!-- Custom CSS -->
+    <link href="styles.css" rel="stylesheet" />
+</head>
+<body>
+
+    <!-- ============================================================
+    NAVBAR
+    ============================================================ -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                 <img src="Images/SERENGETI LOGO.png">
+                <span>Serengeti</span><span>Pride</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-gold" href="contact.html">Get a Quote</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+    PAGE HEADER
+    ============================================================ -->
+    <section class="page-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="display-3 fw-bold">Our <span class="text-gold">Portfolio</span></h1>
+                    <p class="lead text-muted">
+                        A showcase of our finest work — quality you can see and feel.
+                    </p>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center">
+                            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Portfolio</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    PORTFOLIO GALLERY WITH FILTERS
+    ============================================================ -->
+    <section class="section-padding">
+        <div class="container">
+            <!-- Filter Buttons -->
+            <div class="text-center mb-5">
+                <div class="filter-buttons">
+                    <button class="btn btn-filter active" data-filter="all">All Projects</button>
+                    <button class="btn btn-filter" data-filter="digital">Digital Printing</button>
+                    <button class="btn btn-filter" data-filter="offset">DTF Printing</button>
+                    <button class="btn btn-filter" data-filter="large-format">Large Format</button>
+                    <button class="btn btn-filter" data-filter="merch">Branded Merch</button>
+                    <button class="btn btn-filter" data-filter="design">Graphic Design</button>
+                </div>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div class="row g-4" id="portfolioGrid">
+                <!-- Item 1: Digital - Business Cards -->
+                <div class="col-lg-4 col-md-6 portfolio-item-wrapper" data-category="digital">
+                    <div class="portfolio-item" data-bs-toggle="modal" data-bs-target="#portfolioModal" data-title="Premium Business Cards" data-category="Digital Printing" data-image="assets/images/portfolio/business-cards.jpg" data-description="High-quality digital printing on 350gsm card stock with UV spot gloss. Designed for a corporate client in the finance sector.">
+                        <img src="Images/Business cards.jpeg" alt="Premium Business Cards" class="img-fluid" />
+                        <div class="overlay">
+                            <h5>Premium Business Cards</h5>
+                            <span>Digital Printing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2: Offset - Annual Report -->
+                <div class="col-lg-4 col-md-6 portfolio-item-wrapper" data-category="offset">
+                    <div class="portfolio-item" data-bs-toggle="modal" data-bs-target="#portfolioModal" data-title="Corporate Annual Report" data-category="Offset Printing" data-image="assets/images/portfolio/annual-report.jpg" data-description="Perfect-bound annual report with premium matte lamination. 80 pages of full-color printing with exceptional detail.">
+                        <img src="Images/Annual Report.png" alt="Corporate Annual Report" class="img-fluid" />
+                        <div class="overlay">
+                            <h5>Corporate Annual Report</h5>
+                            <span>Offset Printing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3: Large Format - Billboard -->
+                <div class="col-lg-4 col-md-6 portfolio-item-wrapper" data-category="large-format">
+                    <div class="portfolio-item" data-bs-toggle="modal" data-bs-target="#portfolioModal" data-title="Outdoor Billboard Campaign" data-category="Large Format" data-image="assets/images/portfolio/billboard.jpg" data-description="Large-format billboard printing for a major beverage brand. Weather-resistant materials with vibrant, fade-proof inks.">
+                        <img src="Images/Billboards.jpeg" alt="Outdoor Billboard" class="img-fluid" />
+                        <div class="overlay">
+                            <h5>Outdoor Billboard Campaign</h5>
+                            <span>Large Format</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4: Merch - T-Shirts -->
+                <div class="col-lg-4 col-md-6 portfolio-item-wrapper" data-category="merch">
+                    <div class="portfolio-item" data-bs-toggle="modal" data-bs-target="#portfolioModal" data-title="Custom Branded T-Shirts" data-category="Branded Merch" data-image="assets/images/portfolio/branded-tshirts.jpg" data-description="Premium quality t-shirts with custom screen-printed logo. Perfect for corporate events and promotional campaigns.">
+                        <img src="Images/Branded merch.jpeg" alt="Branded T-Shirts" class="img-fluid" />
+                        <div class="overlay">
+                            <h5>Custom Branded T-Shirts</h5>
+                            <span>Branded Merch</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 5: Design - Brand Identity -->
+                <div class="col-lg-4 col-md-6 portfolio-item-wrapper" data-category="design">
+                    <div class="portfolio-item" data-bs-toggle="modal" data-bs-target="#portfolioModal" data-title="Complete Brand Identity Package" data-category="Graphic Design" data-image="assets/images/portfolio/brand-identity.jpg" data-description="Full brand identity design including logo, stationery, business cards, and brand guidelines for a tech startup.">
+                        <img src="Images/Brand identity.jpeg" alt="Brand Identity" class="img-fluid" />
+                        <div class="overlay">
+                            <h5>Complete Brand Identity</h5>
+                            <span>Graphic Design</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 6: Digital - Brochures -->
+                <div class="col-lg-4 col-md-6 portfolio-item-wrapper" data-category="digital">
+                    <div class="portfolio-item" data-bs-toggle="modal" data-bs-target="#portfolioModal" data-title="Travel & Tourism Brochures" data-category="Digital Printing" data-image="assets/images/portfolio/travel-brochure.jpg" data-description="Full-color tri-fold brochures for a luxury safari lodge. Premium paper with stunning wildlife photography.">
+                        <img src="Images/Travel brochures.jpeg" alt="Travel Brochures" class="img-fluid" />
+                        <div class="overlay">
+                            <h5>Travel &amp; Tourism Brochures</h5>
+                            <span>Digital Printing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 7: Offset - Magazine -->
+                <div class="col-lg-4 col-md-6 portfolio-item-wrapper" data-category="offset">
+                    <div class="portfolio-item" data-bs-toggle="modal" data-bs-target="#portfolioModal" data-title="Lifestyle Magazine" data-category="Offset Printing" data-image="assets/images/portfolio/magazine.jpg" data-description="120-page glossy lifestyle magazine with perfect binding. Distributed across East Africa.">
+                        <img src="Images/ Lifestyle Magazine.jpeg" alt="Lifestyle Magazine" class="img-fluid" />
+                        <div class="overlay">
+                            <h5>Lifestyle Magazine</h5>
+                            <span>Offset Printing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 8: Large Format - Window Decals -->
+                <div class="col-lg-4 col-md-6 portfolio-item-wrapper" data-category="large-format">
+                    <div class="portfolio-item" data-bs-toggle="modal" data-bs-target="#portfolioModal" data-title="Storefront Window Decals" data-category="Large Format" data-image="assets/images/portfolio/window-decals.jpg" data-description="Custom-cut window decals for a retail store. Attracts attention and reinforces brand visibility.">
+                        <img src="Images/Window Decals.jpeg" alt="Window Decals" class="img-fluid" />
+                        <div class="overlay">
+                            <h5>Storefront Window Decals</h5>
+                            <span>Large Format</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 9: Merch - Mugs & Pens -->
+                <div class="col-lg-4 col-md-6 portfolio-item-wrapper" data-category="merch">
+                    <div class="portfolio-item" data-bs-toggle="modal" data-bs-target="#portfolioModal" data-title="Promotional Mugs & Pens" data-category="Branded Merch" data-image="assets/images/portfolio/promo-mugs.jpg" data-description="High-quality ceramic mugs and metal pens with custom logo printing. Perfect for corporate gifting.">
+                        <img src="Images/Promotional Mug.jpeg" alt="Promotional Mugs" class="img-fluid" />
+                        <div class="overlay">
+                            <h5>Promotional Mugs &amp; Pens</h5>
+                            <span>Branded Merch</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 10: Design - Event Posters -->
+                <div class="col-lg-4 col-md-6 portfolio-item-wrapper" data-category="design">
+                    <div class="portfolio-item" data-bs-toggle="modal" data-bs-target="#portfolioModal" data-title="Event Poster Series" data-category="Graphic Design" data-image="assets/images/portfolio/event-posters.jpg" data-description="A series of promotional posters for a music festival. Bold typography with eye-catching color schemes.">
+                        <img src="Images/Event posters.jpeg" alt="Event Posters" class="img-fluid" />
+                        <div class="overlay">
+                            <h5>Event Poster Series</h5>
+                            <span>Graphic Design</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 11: Digital - Flyers -->
+                <div class="col-lg-4 col-md-6 portfolio-item-wrapper" data-category="digital">
+                    <div class="portfolio-item" data-bs-toggle="modal" data-bs-target="#portfolioModal" data-title="Restaurant Menu Flyers" data-category="Digital Printing" data-image="assets/images/portfolio/restaurant-flyers.jpg" data-description="Vibrant, high-quality flyers for a restaurant chain. Eye-catching design with appetizing food photography.">
+                        <img src="Images/Restaurant flyers.jpeg" alt="Restaurant Flyers" class="img-fluid" />
+                        <div class="overlay">
+                            <h5>Restaurant Menu Flyers</h5>
+                            <span>Digital Printing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 12: Large Format - Trade Show Display -->
+                <div class="col-lg-4 col-md-6 portfolio-item-wrapper" data-category="large-format">
+                    <div class="portfolio-item" data-bs-toggle="modal" data-bs-target="#portfolioModal" data-title="Trade Show Exhibition Display" data-category="Large Format" data-image="assets/images/portfolio/trade-show.jpg" data-description="Pop-up banner stands and display panels for a trade show. Lightweight, portable, and visually striking.">
+                        <img src="Images/trade show.jpeg" alt="Trade Show Display" class="img-fluid" />
+                        <div class="overlay">
+                            <h5>Trade Show Exhibition</h5>
+                            <span>Large Format</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View More / Load More (Optional) -->
+            <div class="text-center mt-5">
+                <p class="text-muted">Showing all projects</p>
+                <a href="contact.html" class="btn btn-gold">
+                    <i class="bi bi-chat-dots me-2"></i>Start Your Project
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    TESTIMONIALS TIE-IN
+    ============================================================ -->
+    <section class="section-padding bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge bg-gold text-white mb-3 px-3 py-2">Client Feedback</span>
+                <h2 class="section-title">What Our <span class="text-gold">Clients Say</span></h2>
+                <p class="section-subtitle">
+                    Don't just take our word for it — hear from the clients we've served.
+                </p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="quote"><i class="bi bi-quote"></i></div>
+                        <p>"The quality of the annual report exceeded our expectations. Every detail was perfect."</p>
+                        <p class="author">Michael R.</p>
+                        <p class="role">CEO, Wanyama Hotel</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="quote"><i class="bi bi-quote"></i></div>
+                        <p>"Our trade show banners looked incredible. We got so many compliments from attendees."</p>
+                        <p class="author">Emily K.</p>
+                        <p class="role">Marketing Manager, Agricom Tanzania</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="quote"><i class="bi bi-quote"></i></div>
+                        <p>"The branded merchandise was a huge hit with our team. High quality and fast delivery."</p>
+                        <p class="author">David O.</p>
+                        <p class="role">HR Director, Kawunju Hotel</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    CTA SECTION
+    ============================================================ -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Create Something Amazing?</h2>
+            <p>Let's work together on your next printing project. Get a free quote today.</p>
+            <a href="contact.html" class="btn btn-light">
+                <i class="bi bi-envelope-paper me-2"></i>Get a Free Quote
+            </a>
+        </div>
+    </section>
+
+     <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5>Serengeti Pride Group</h5>
+                    <p>Premium printing services inspired by the spirit of the Serengeti — bold, vibrant, and unstoppable.</p>
+                    <div class="social-links mt-3">
+                        <a href="https://www.instagram.com/serengeti_pride_printing/" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Contact Info</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-geo-alt me-2"></i>Dar es Salaam, Tanzania</li>
+                        <li><i class="bi bi-telephone me-2"></i>+255 620 400 472</li>
+                        <li><i class="bi bi-telephone me-2"></i>+255 629 075 606</li>
+                        <li><i class="bi bi-envelope me-2"></i>serengetiprideltd@gmail.com</li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Business Hours</h5>
+                    <ul class="list-unstyled">
+                        <li>Mon–Fri: 8:00am – 6:00pm</li>
+                        <li>Saturday: 9:00am – 2:00pm</li>
+                        <li>Sunday: Closed</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="mb-0">&copy; 2026 Serengeti Pride Group. All rights reserved. Designed by WilliTECH.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+    PORTFOLIO MODAL (Lightbox)
+    ============================================================ -->
+    <div class="modal fade" id="portfolioModal" tabindex="-1" aria-labelledby="portfolioModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <img src="" alt="Project Image" id="modalImage" class="img-fluid rounded-3 mb-4" />
+                    <h3 id="modalTitle" class="fw-bold">Project Title</h3>
+                    <span class="badge bg-gold text-white mb-3" id="modalCategory">Category</span>
+                    <p id="modalDescription" class="text-muted">Project description goes here.</p>
+                    <a href="contact.html" class="btn btn-gold">
+                        <i class="bi bi-chat-dots me-2"></i>Inquire About This Project
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    BACK TO TOP BUTTON
+    ============================================================ -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="bi bi-chevron-up"></i>
+    </button>
+
+    <!-- ============================================================
+    SCRIPTS
+    ============================================================ -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script src="portfolio.js"></script>
+</body>
+</html>

@@ -1,0 +1,1277 @@
+/* ============================================
+   CSS VARIABLES & RESET
+   ============================================ */
+:root {
+  --primary: #b8860b;        /* Deep gold/amber */
+  --primary-dark: #8b6508;
+  --primary-light: #0c7144;
+  --secondary: #094415fc;
+  --light-bg: #faf8f5;
+  --text-dark: #1a1a1a;
+  --text-muted: #6c757d;
+  --white: #ffffff;
+  --shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-dark);
+  background-color: var(--light-bg);
+  padding-top: 76px; /* Fixed navbar offset */
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+.section-padding {
+  padding: 80px 0;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--text-dark);
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto 3rem;
+}
+
+.text-gold {
+  color: var(--primary);
+}
+
+.bg-gold {
+  background-color: var(--primary);
+}
+
+.btn-gold {
+  background-color: var(--primary);
+  color: var(--white);
+  padding: 12px 32px;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: var(--transition);
+  border: none;
+}
+
+.btn-gold:hover {
+  background-color: var(--primary-dark);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(184, 134, 11, 0.35);
+}
+
+.btn-outline-gold {
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  padding: 12px 32px;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: var(--transition);
+  background: transparent;
+}
+
+.btn-outline-gold:hover {
+  background-color: var(--primary);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+.navbar {
+  background-color: rgba(3, 71, 4, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+  transition: var(--transition);
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.navbar-brand img {
+    height: 7rem;
+    width: 7rem;
+}
+.navbar-brand span:first-child {
+  color: #ffffff !important;
+}
+
+.navbar-brand span:last-child {
+  color: var(--primary-dark);
+}
+
+.nav-link {
+  font-weight: 500;
+  color: var(--primary) !important;
+  margin: 0 8px;
+  transition: var(--transition);
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background-color: #ffffff;
+  transition: var(--transition);
+  transform: translateX(-50%);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-link:hover {
+  color: #ffffff !important;
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%);
+  color: var(--white);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('Images/Hero\ Banner.png') center/cover no-repeat;
+  opacity: 0.3;
+  z-index: 0;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 .highlight {
+  color: var(--primary);
+  position: relative;
+}
+
+.hero p {
+  font-size: 1.25rem;
+  opacity: 0.9;
+  max-width: 550px;
+  margin-bottom: 2rem;
+}
+
+.hero .btn-group {
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Hero Animation */
+.hero .fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 0.8s ease forwards;
+}
+
+.hero .fade-up:nth-child(1) { animation-delay: 0.1s; }
+.hero .fade-up:nth-child(2) { animation-delay: 0.3s; }
+.hero .fade-up:nth-child(3) { animation-delay: 0.5s; }
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   SERVICES CARDS
+   ============================================ */
+.service-card {
+  background: var(--white);
+  padding: 2rem 1.5rem;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  height: 100%;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+}
+
+.service-card .icon {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  display: inline-block;
+}
+
+.service-card h5 {
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.service-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+/* ============================================
+   PORTFOLIO / GALLERY
+   ============================================ */
+.portfolio-item {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.portfolio-item img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.portfolio-item:hover img {
+  transform: scale(1.05);
+}
+
+.portfolio-item .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: var(--transition);
+  padding: 1.5rem;
+}
+
+.portfolio-item:hover .overlay {
+  opacity: 1;
+}
+
+.portfolio-item .overlay h5 {
+  color: var(--white);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.portfolio-item .overlay span {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+}
+
+/* ============================================
+   TESTIMONIALS
+   ============================================ */
+.testimonial-card {
+  background: var(--white);
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  height: 100%;
+  border-left: 4px solid var(--primary);
+}
+
+.testimonial-card .quote {
+  font-size: 2rem;
+  color: var(--primary);
+  opacity: 0.3;
+  margin-bottom: 0.5rem;
+}
+
+.testimonial-card p {
+  font-style: italic;
+  color: var(--text-dark);
+  margin-bottom: 1rem;
+}
+
+.testimonial-card .author {
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+.testimonial-card .role {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ============================================
+   CTA SECTION
+   ============================================ */
+.cta-section {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: var(--white);
+  padding: 80px 0;
+  text-align: center;
+}
+
+.cta-section h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.cta-section p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  max-width: 550px;
+  margin: 0 auto 2rem;
+}
+
+.cta-section .btn-light {
+  padding: 12px 40px;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.cta-section .btn-light:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer {
+  background: var(--secondary);
+  color: rgba(255, 255, 255, 0.8);
+  padding: 60px 0 30px;
+}
+
+footer h5 {
+  color: var(--white);
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+}
+
+footer a {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+footer a:hover {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+footer .social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  transition: var(--transition);
+  margin-right: 8px;
+}
+
+footer .social-links a:hover {
+  background: var(--primary);
+  transform: translateY(-3px);
+}
+
+footer .footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 20px;
+  margin-top: 40px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ============================================
+   BACK TO TOP BUTTON
+   ============================================ */
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--white);
+  border: none;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(184, 134, 11, 0.4);
+  transition: var(--transition);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  z-index: 999;
+  cursor: pointer;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: var(--primary-dark);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(184, 134, 11, 0.5);
+}
+
+/* ABOUT PAGE STYLES */
+
+/* ============================================
+   PAGE HEADER
+   ============================================ */
+.page-header {
+    padding: 120px 0 60px;
+    background: linear-gradient(135deg, #faf8f5 0%, #f0ede8 100%);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.page-header .breadcrumb {
+    background: transparent;
+    padding: 0;
+    margin-top: 0.5rem;
+}
+
+.page-header .breadcrumb-item a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.page-header .breadcrumb-item.active {
+    color: var(--text-muted);
+}
+
+/* ============================================
+   STATS / COUNTERS
+   ============================================ */
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(184, 134, 11, 0.08);
+    border-radius: 12px;
+}
+
+/* ============================================
+   MISSION / VISION / VALUES CARDS
+   ============================================ */
+.hover-card {
+    transition: var(--transition);
+    border-radius: 16px !important;
+}
+
+.hover-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08) !important;
+}
+
+.card-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(184, 134, 11, 0.08);
+    border-radius: 50%;
+}
+
+/* ============================================
+   TEAM CARDS
+   ============================================ */
+.team-card {
+    padding: 1.5rem 1rem;
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    height: 100%;
+}
+
+.team-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+}
+
+.team-image {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid var(--primary);
+    padding: 4px;
+    background: var(--white);
+}
+
+.team-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.team-card .social-links a {
+    color: var(--text-muted);
+    transition: var(--transition);
+}
+
+.team-card .social-links a:hover {
+    color: var(--primary);
+}
+
+/* ============================================
+   WHY CHOOSE US
+   ============================================ */
+.why-card {
+    padding: 1.5rem 1rem;
+    background: var(--white);
+    border-radius: 12px;
+    transition: var(--transition);
+    height: 100%;
+}
+
+.why-card:hover {
+    transform: translateY(-4px);
+}
+
+.why-icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(184, 134, 11, 0.08);
+    border-radius: 50%;
+}
+
+/* ============================================
+   RESPONSIVE OVERRIDES
+   ============================================ */
+@media (max-width: 768px) {
+    .page-header {
+        padding: 100px 0 40px;
+    }
+    
+    .page-header h1 {
+        font-size: 2.25rem;
+    }
+    
+    .team-image {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+@media (max-width: 576px) {
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .stat-icon i {
+        font-size: 1.25rem !important;
+    }
+    
+    .why-card {
+        padding: 1rem;
+    }
+}
+
+/* SERVICES PAGE STYLES */
+
+/* ============================================
+   SERVICE DETAIL PAGES
+   ============================================ */
+.service-icon-large {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(184, 134, 11, 0.08);
+    border-radius: 16px;
+}
+
+.service-icon-large i {
+    font-size: 2.5rem !important;
+}
+
+/* ============================================
+   PROCESS CARDS
+   ============================================ */
+.process-card {
+    padding: 1.5rem 1rem;
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    position: relative;
+    height: 100%;
+}
+
+.process-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+}
+
+.process-number {
+    width: 40px;
+    height: 40px;
+    background: var(--primary);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin: 0 auto 1rem;
+}
+
+.process-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(184, 134, 11, 0.08);
+    border-radius: 50%;
+}
+
+/* ============================================
+   EQUIPMENT CARDS
+   ============================================ */
+.equipment-card {
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    height: 100%;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.equipment-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* ============================================
+   FAQ / ACCORDION
+   ============================================ */
+.accordion-item {
+    border: none;
+    margin-bottom: 0.5rem;
+    border-radius: 12px !important;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.accordion-button {
+    font-weight: 600;
+    padding: 1.25rem 1.5rem;
+    background: var(--white);
+    border: none;
+    border-radius: 12px !important;
+}
+
+.accordion-button:focus {
+    box-shadow: none;
+    border-color: transparent;
+}
+
+.accordion-button:not(.collapsed) {
+    background: var(--white);
+    color: var(--primary);
+    box-shadow: none;
+}
+
+.accordion-button::after {
+    background-size: 1.25rem;
+}
+
+.accordion-body {
+    padding: 1rem 1.5rem 1.5rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+/* ============================================
+   RESPONSIVE TWEAKS FOR SERVICES PAGE
+   ============================================ */
+@media (max-width: 768px) {
+    .process-card {
+        padding: 1.25rem 0.75rem;
+    }
+    
+    .equipment-card {
+        padding: 1.25rem !important;
+    }
+    
+    .accordion-button {
+        padding: 1rem 1.25rem;
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .service-icon-large {
+        width: 48px;
+        height: 48px;
+    }
+    
+    .service-icon-large i {
+        font-size: 1.75rem !important;
+    }
+}
+/* PORTFOLIO PAGE STYLES */
+
+/* ============================================
+   FILTER BUTTONS
+   ============================================ */
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-filter {
+    background: var(--white);
+    color: var(--text-dark);
+    border: 2px solid #e8e4e0;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.btn-filter:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.btn-filter.active {
+    background: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+}
+
+.btn-filter.active:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+/* ============================================
+   PORTFOLIO ITEMS (Enhanced)
+   ============================================ */
+.portfolio-item-wrapper {
+    transition: all 0.4s ease;
+}
+
+.portfolio-item {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    cursor: pointer;
+    background: var(--white);
+}
+
+.portfolio-item img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.portfolio-item:hover img {
+    transform: scale(1.06);
+}
+
+.portfolio-item .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.85) 0%,
+        rgba(0, 0, 0, 0.3) 60%,
+        transparent 100%
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.5rem;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.portfolio-item:hover .overlay {
+    opacity: 1;
+}
+
+.portfolio-item .overlay h5 {
+    color: var(--white);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    transform: translateY(10px);
+    transition: var(--transition);
+}
+
+.portfolio-item:hover .overlay h5 {
+    transform: translateY(0);
+}
+
+.portfolio-item .overlay span {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.85rem;
+    transform: translateY(10px);
+    transition: var(--transition);
+    display: inline-block;
+    background: rgba(184, 134, 11, 0.7);
+    padding: 2px 12px;
+    border-radius: 50px;
+    font-weight: 500;
+    align-self: flex-start;
+}
+
+.portfolio-item:hover .overlay span {
+    transform: translateY(0);
+}
+
+/* ============================================
+   MODAL / LIGHTBOX
+   ============================================ */
+.modal-content {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.modal-header {
+    padding: 1rem 1.5rem;
+}
+
+.modal-body {
+    padding: 0 1.5rem 1.5rem;
+}
+
+#modalImage {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.modal .btn-close {
+    background-color: var(--white);
+    border-radius: 50%;
+    padding: 0.5rem;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    opacity: 1;
+    transition: var(--transition);
+}
+
+.modal .btn-close:hover {
+    transform: rotate(90deg);
+}
+
+/* ============================================
+   RESPONSIVE TWEAKS FOR PORTFOLIO
+   ============================================ */
+@media (max-width: 992px) {
+    .portfolio-item img {
+        height: 260px;
+    }
+    
+    .btn-filter {
+        padding: 6px 16px;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .filter-buttons {
+        gap: 0.4rem;
+    }
+    
+    .btn-filter {
+        padding: 5px 12px;
+        font-size: 0.75rem;
+    }
+    
+    .portfolio-item img {
+        height: 220px;
+    }
+    
+    #modalImage {
+        max-height: 320px;
+    }
+    
+    .modal-body {
+        padding: 0 1rem 1.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .filter-buttons {
+        gap: 0.3rem;
+    }
+    
+    .btn-filter {
+        padding: 4px 10px;
+        font-size: 0.7rem;
+    }
+    
+    .portfolio-item img {
+        height: 200px;
+    }
+    
+    .portfolio-item .overlay {
+        padding: 1rem;
+    }
+    
+    .portfolio-item .overlay h5 {
+        font-size: 1rem;
+    }
+}
+
+/* CONTACT PAGE STYLES */
+
+/* ============================================
+   CONTACT INFO CARDS
+   ============================================ */
+.contact-info-wrapper {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    height: 100%;
+}
+
+.contact-card {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    transition: var(--transition);
+}
+
+.contact-card:last-of-type {
+    border-bottom: none;
+}
+
+.contact-card:hover {
+    transform: translateX(4px);
+}
+
+.contact-icon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(184, 134, 11, 0.08);
+    border-radius: 12px;
+    color: var(--primary);
+    font-size: 1.1rem;
+}
+
+.contact-card h6 {
+    font-size: 0.9rem;
+    color: var(--text-dark);
+}
+
+.contact-card .text-muted {
+    font-size: 0.9rem;
+}
+
+/* ============================================
+   CONTACT FORM
+   ============================================ */
+.contact-form-wrapper {
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.form-control, .form-select {
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 2px solid #e8e4e0;
+    transition: var(--transition);
+    font-size: 0.95rem;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(184, 134, 11, 0.1);
+}
+
+.form-control.is-invalid, .form-select.is-invalid {
+    border-color: #dc3545;
+}
+
+.form-control.is-invalid:focus, .form-select.is-invalid:focus {
+    box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.1);
+}
+
+.form-label {
+    font-size: 0.9rem;
+    color: var(--text-dark);
+}
+
+.invalid-feedback {
+    font-size: 0.8rem;
+    margin-top: 0.3rem;
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* ============================================
+   SOCIAL LINKS (Enhanced)
+   ============================================ */
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(184, 134, 11, 0.08);
+    color: var(--text-dark);
+    transition: var(--transition);
+    margin-right: 6px;
+    text-decoration: none;
+    font-size: 1.1rem;
+}
+
+.social-link:hover {
+    background: var(--primary);
+    color: var(--white);
+    transform: translateY(-3px);
+    text-decoration: none;
+}
+
+/* ============================================
+   MAP SECTION
+   ============================================ */
+.map-section {
+    padding: 0;
+}
+
+.map-container {
+    width: 100%;
+    overflow: hidden;
+}
+
+.map-container iframe {
+    display: block;
+    width: 100%;
+    height: 400px;
+    filter: grayscale(0.1) contrast(1.05);
+    transition: filter 0.3s ease;
+}
+
+.map-container iframe:hover {
+    filter: grayscale(0) contrast(1);
+}
+
+/* ============================================
+   CONTACT PAGE RESPONSIVE
+   ============================================ */
+@media (max-width: 992px) {
+    .contact-info-wrapper,
+    .contact-form-wrapper {
+        padding: 1.5rem;
+    }
+    
+    .map-container iframe {
+        height: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .contact-info-wrapper,
+    .contact-form-wrapper {
+        padding: 1.25rem;
+        border-radius: 16px;
+    }
+    
+    .contact-icon {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        font-size: 0.95rem;
+    }
+    
+    .contact-card h6 {
+        font-size: 0.85rem;
+    }
+    
+    .contact-card .text-muted {
+        font-size: 0.85rem;
+    }
+    
+    .form-control, .form-select {
+        padding: 10px 14px;
+        font-size: 0.9rem;
+    }
+    
+    .map-container iframe {
+        height: 250px;
+    }
+}
+
+@media (max-width: 576px) {
+    .contact-info-wrapper,
+    .contact-form-wrapper {
+        padding: 1rem;
+    }
+    
+    .social-link {
+        width: 38px;
+        height: 38px;
+        font-size: 0.9rem;
+    }
+    
+    .map-container iframe {
+        height: 200px;
+    }
+}
+/* ============================================
+   RESPONSIVE TWEAKS
+   ============================================ */
+@media (max-width: 992px) {
+  .hero h1 {
+    font-size: 3rem;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-top: 66px;
+  }
+  
+  .hero {
+    min-height: 80vh;
+    text-align: center;
+  }
+  
+  .hero h1 {
+    font-size: 2.25rem;
+  }
+  
+  .hero p {
+    font-size: 1rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .hero .btn-group {
+    justify-content: center;
+  }
+  
+  .section-padding {
+    padding: 60px 0;
+  }
+  
+  .section-title {
+    font-size: 1.75rem;
+  }
+  
+  .back-to-top {
+    bottom: 20px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+    font-size: 1rem;
+  }
+  
+  .navbar-brand {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero h1 {
+    font-size: 1.75rem;
+  }
+  
+  .service-card {
+    padding: 1.5rem 1rem;
+  }
+  
+  .testimonial-card {
+    padding: 1.5rem;
+  }
+}
